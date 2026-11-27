@@ -1,0 +1,10 @@
+{
+  "entity": {
+    "event": { "keypad": { "default": "mdi:dialpad" } },
+    "sensor": { "linkquality": { "default": "mdi:signal" } }
+  },
+  "services": {
+    "respond": { "service": "mdi:reply" },
+    "set_panel_status": { "service": "mdi:shield-home" }
+  }
+}

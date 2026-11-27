@@ -1,0 +1,140 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Zigbee2MQTT",
+        "description": "Enter the Zigbee2MQTT base topic. The keypad (Frient KEPZB-110 / Develco KEYZB-110) must already be paired in Zigbee2MQTT.",
+        "data": { "base_topic": "Base topic" }
+      },
+      "device": {
+        "title": "Choose the keypad",
+        "data": { "ieee_address": "Keypad" }
+      },
+      "manual": {
+        "title": "Keypad name",
+        "description": "No keypad was found in Zigbee2MQTT's device list. Enter its Zigbee2MQTT friendly name.",
+        "data": { "friendly_name": "Friendly name", "ieee_address": "IEEE address (optional, e.g. 0x0015bc001b0212ab)" }
+      },
+      "mode": {
+        "title": "How should the keypad behave?",
+        "data": { "mode": "Mode" }
+      },
+      "settings": {
+        "title": "Settings",
+        "description": "Codes and RFID tags: one per line, optionally with a name, e.g. `1234:Alice`. The name is passed to automations as `user`.",
+        "data": {
+          "target_entity": "Alarm panel to control",
+          "codes": "Codes and RFID tags",
+          "arm_requires_code": "Arming needs a valid code",
+          "exit_delay": "Exit delay",
+          "entry_delay": "Entry delay",
+          "trigger_time": "Siren time (0 = until disarmed)",
+          "emergency_triggers_alarm": "Emergency button triggers the alarm"
+        }
+      }
+    },
+    "error": { "codes_required": "Add at least one code for the built-in alarm panel." },
+    "abort": {
+      "already_configured": "This keypad is already set up.",
+      "mqtt_not_ready": "MQTT is not set up or not connected."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "How should the keypad behave?",
+        "data": { "mode": "Mode" }
+      },
+      "settings": {
+        "title": "Settings",
+        "description": "Codes and RFID tags: one per line, optionally with a name, e.g. `1234:Alice`. The name is passed to automations as `user`.",
+        "data": {
+          "target_entity": "Alarm panel to control",
+          "codes": "Codes and RFID tags",
+          "arm_requires_code": "Arming needs a valid code",
+          "exit_delay": "Exit delay",
+          "entry_delay": "Entry delay",
+          "trigger_time": "Siren time (0 = until disarmed)",
+          "emergency_triggers_alarm": "Emergency button triggers the alarm"
+        }
+      }
+    },
+    "error": { "codes_required": "Add at least one code for the built-in alarm panel." }
+  },
+  "selector": {
+    "mode": {
+      "options": {
+        "panel": "Built-in alarm panel (checks codes, runs exit/entry delay)",
+        "mirror": "Control an existing alarm panel (e.g. Alarmo)",
+        "events": "Events only (automations answer the keypad)"
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "arm_away": "Arm away pressed",
+      "arm_home": "Arm home pressed",
+      "arm_night": "Arm night pressed",
+      "disarm": "Disarm pressed",
+      "emergency": "Emergency button pressed",
+      "invalid_code": "Wrong code or tag entered",
+      "tamper": "Tamper detected",
+      "tamper_cleared": "Tamper cleared",
+      "battery_low": "Battery low",
+      "battery_ok": "Battery OK"
+    },
+    "extra_fields": {
+      "valid_code_only": "Only with a valid code",
+      "user": "Only for this user"
+    }
+  },
+  "entity": {
+    "alarm_control_panel": { "alarm": { "name": "Alarm" } },
+    "event": {
+      "keypad": {
+        "name": "Last action",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "arm_away": "Arm away",
+              "arm_home": "Arm home",
+              "arm_night": "Arm night",
+              "disarm": "Disarm",
+              "emergency": "Emergency",
+              "invalid_code": "Invalid code",
+              "tamper": "Tamper",
+              "tamper_cleared": "Tamper cleared",
+              "battery_low": "Battery low",
+              "battery_ok": "Battery OK"
+            }
+          }
+        }
+      }
+    },
+    "sensor": { "linkquality": { "name": "Link quality" } }
+  },
+  "exceptions": {
+    "invalid_code": { "message": "Invalid code." },
+    "unknown_device": { "message": "Device {device_id} is not a Frient keypad set up in this integration." }
+  },
+  "services": {
+    "respond": {
+      "name": "Answer keypad request",
+      "description": "Answer an arm/disarm request from the keypad. Use the transaction from the keypad event. Only needed in events-only mode.",
+      "fields": {
+        "device_id": { "name": "Keypad", "description": "The keypad device." },
+        "transaction": { "name": "Transaction", "description": "The `transaction` value of the keypad event." },
+        "mode": { "name": "Answer", "description": "Accept with the requested mode, or reject." }
+      }
+    },
+    "set_panel_status": {
+      "name": "Set keypad panel status",
+      "description": "Set what the keypad shows (armed, exit delay countdown, alarm, ...).",
+      "fields": {
+        "device_id": { "name": "Keypad", "description": "The keypad device." },
+        "mode": { "name": "Status", "description": "Panel status." },
+        "delay": { "name": "Delay", "description": "Seconds for exit_delay / entry_delay countdown." }
+      }
+    }
+  }
+}
