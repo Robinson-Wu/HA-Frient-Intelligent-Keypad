@@ -54,10 +54,20 @@ there. It is never stored in entity attributes.
 
 ## Install
 
-Requires Home Assistant 2025.1 or newer, the MQTT integration, and Zigbee2MQTT with the keypad paired.
+Requires Home Assistant 2025.1 or newer, the MQTT integration, and Zigbee2MQTT with the keypad paired. The repository
+keeps a `hacs.json` because the Marketplace still uses it to install and update custom repositories.
 
-**HACS (custom repository):** HACS > ⋮ > Custom repositories > add
-`https://github.com/Robinson-Wu/HA-Frient-Intelligent-Keypad` as type *Integration*, then install **Frient Intelligent Keypad**, restart.
+**Home Assistant Marketplace (2026.11 and newer, formerly HACS):**
+
+1. Go to **Settings > Marketplace** (admins only).
+2. Select **Add from link**, enter `Robinson-Wu/HA-Frient-Intelligent-Keypad` and select **Add**. If you are asked
+   for a type, choose **Integration**.
+3. Open the repository's page, select **Install** and confirm the version.
+4. Restart Home Assistant if a repair asks you to.
+
+**HACS (Home Assistant before 2026.11):** HACS > ⋮ > Custom repositories > add
+`https://github.com/Robinson-Wu/HA-Frient-Intelligent-Keypad` as type *Integration*, then install
+**Frient Intelligent Keypad** and restart.
 
 **Manual:** copy `custom_components/frient_keypad` into your Home Assistant `config/custom_components/` folder
 (so you have `config/custom_components/frient_keypad/manifest.json`) and restart Home Assistant.
