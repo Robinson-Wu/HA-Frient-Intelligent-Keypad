@@ -1,4 +1,8 @@
-"""Battery, voltage and link quality sensors."""
+"""Battery, voltage and link quality sensors.
+
+Number sensors read from the keypad's Zigbee2MQTT messages. Like the binary
+sensors, they are skipped when Zigbee2MQTT discovery already provides them.
+"""
 
 from __future__ import annotations
 

@@ -1,4 +1,9 @@
-"""Tamper and battery low binary sensors."""
+"""Tamper and battery low binary sensors.
+
+On / off sensors read straight from the keypad's Zigbee2MQTT messages. They
+are skipped when Zigbee2MQTT's own Home Assistant discovery already made the
+same sensor, so you don't get two of each.
+"""
 
 from __future__ import annotations
 

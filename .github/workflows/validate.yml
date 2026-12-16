@@ -1,0 +1,52 @@
+# Checks run on every push and pull request, and once a day.
+#
+# - hassfest: Home Assistant's own checker for integrations (manifest,
+#   translations, services, icons, brand images).
+# - Marketplace (HACS) check: the repository layout and hacs.json that the
+#   Home Assistant Marketplace (formerly HACS) needs to install and update it.
+# - Tests: the pytest suite in tests/.
+name: Validate
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hassfest:
+    name: hassfest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
+
+  marketplace:
+    name: Marketplace (HACS) check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: integration
+          # "brands" looks for this integration in the home-assistant/brands
+          # repository. Since Home Assistant 2026.3 an integration can carry
+          # its own images instead (custom_components/frient_keypad/brand/),
+          # which is what this one does, so that check is skipped.
+          ignore: brands
+
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install test tools
+        run: pip install pytest-homeassistant-custom-component
+      - name: Run tests
+        run: pytest -q

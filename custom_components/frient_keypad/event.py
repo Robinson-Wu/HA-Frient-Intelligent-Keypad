@@ -1,4 +1,10 @@
-"""Event entity: one event per keypad action."""
+"""Event entity: one event per keypad action.
+
+event.<keypad>_last_action changes every time something happens on the
+keypad (arm, disarm, emergency, wrong code, tamper, battery). Its event_type
+says what happened; user, code_valid and zone are attributes. The PIN itself
+is never stored here.
+"""
 
 from __future__ import annotations
 

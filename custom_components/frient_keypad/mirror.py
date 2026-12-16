@@ -1,4 +1,12 @@
-"""Mirror mode: drive an existing alarm_control_panel (e.g. Alarmo, manual)."""
+"""Mirror mode: drive an existing alarm_control_panel (e.g. Alarmo, manual).
+
+Used in "Control an existing alarm panel" mode. When someone types a code
+and presses a button, MirrorBridge calls the matching action on the chosen
+alarm panel (alarm_arm_away, alarm_disarm ...) with that code. If the panel
+refuses (wrong code), the keypad shows "invalid code". Whenever the panel's
+state changes, for any reason, the keypad is told so its lights and
+countdowns match. Works with any alarm_control_panel entity.
+"""
 
 from __future__ import annotations
 

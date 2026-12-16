@@ -1,0 +1,48 @@
+# Form shown when someone opens a bug report on GitHub.
+name: Bug report
+description: Something about the keypad integration doesn't work.
+labels: [bug]
+body:
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+      placeholder: "2026.12.0"
+    validations:
+      required: true
+  - type: input
+    id: integration_version
+    attributes:
+      label: Integration version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: z2m_version
+    attributes:
+      label: Zigbee2MQTT version and keypad firmware
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options:
+        - Built-in alarm panel
+        - Control an existing alarm panel
+        - Events only
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Debug log
+      description: >-
+        Turn on debug logging for the integration (Settings > Devices & services >
+        Frient Intelligent Keypad > Enable debug logging), reproduce the problem, then
+        paste the log. Remove any PIN codes before posting.
+      render: text

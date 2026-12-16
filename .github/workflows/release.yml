@@ -1,0 +1,42 @@
+# Runs when a release is published on GitHub (the maintainer publishes
+# releases by hand; this workflow never creates one).
+#
+# 1. Checks that the release tag matches "version" in manifest.json
+#    (tag v1.2.3 or 1.2.3 for version 1.2.3), so the Marketplace shows the
+#    right version. Fails loudly if they differ.
+# 2. Zips custom_components/frient_keypad and attaches frient_keypad.zip to
+#    the release, for people who install by hand.
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag matches the manifest version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          version="$(python3 -c 'import json; print(json.load(open("custom_components/frient_keypad/manifest.json"))["version"])')"
+          echo "Release tag: $tag   manifest version: $version"
+          if [ "$tag" != "$version" ]; then
+            echo "::error::Release tag ($GITHUB_REF_NAME) does not match manifest.json version ($version)."
+            exit 1
+          fi
+
+      - name: Build frient_keypad.zip
+        run: |
+          cd custom_components/frient_keypad
+          zip -r "$GITHUB_WORKSPACE/frient_keypad.zip" . -x '__pycache__/*' '*.pyc'
+
+      - name: Attach the zip to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" frient_keypad.zip --clobber

@@ -1,4 +1,9 @@
-"""Base entity for the keypad."""
+"""Base entity for the keypad.
+
+Shared plumbing for the sensors: each entity belongs to the keypad's device,
+shows as unavailable until Zigbee2MQTT has reported its value, and redraws
+itself whenever keypad.py says a new message arrived.
+"""
 
 from __future__ import annotations
 

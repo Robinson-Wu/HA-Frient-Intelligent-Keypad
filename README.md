@@ -1,4 +1,10 @@
+<img src="custom_components/frient_keypad/brand/icon.png" alt="" width="96" align="right">
+
 # Frient Intelligent Keypad for Home Assistant (via Zigbee2MQTT)
+
+[![Validate](https://github.com/Robinson-Wu/HA-Frient-Intelligent-Keypad/actions/workflows/validate.yml/badge.svg)](https://github.com/Robinson-Wu/HA-Frient-Intelligent-Keypad/actions/workflows/validate.yml)
+[![Release](https://img.shields.io/github/v/release/Robinson-Wu/HA-Frient-Intelligent-Keypad)](https://github.com/Robinson-Wu/HA-Frient-Intelligent-Keypad/releases)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
 A custom integration for the **Frient Intelligent Keypad (KEPZB-110 / Develco KEYZB-110)** paired in
 **Zigbee2MQTT**. It turns everything the keypad can do into things you can use in automations, and it answers the
@@ -40,7 +46,8 @@ Pick one when you add the keypad; change it later under **Configure**.
    entry delay and siren time, and keeps the keypad display in sync. You get an `alarm_control_panel` entity to
    use with your sirens and sensors (call `alarm_control_panel.alarm_trigger` from a door sensor automation to start
    the entry delay).
-2. **Control an existing alarm panel**, for example Alarmo or the `manual` platform. Keypad requests are forwarded to
+2. **Control an existing alarm panel**, for example Alarmo, the `manual` platform, or any other alarm system that
+   gives you an `alarm_control_panel` entity. Keypad requests are forwarded to
    that entity (with the code) and the keypad mirrors its state. If you leave the code list empty, the target panel
    checks the code; a refused service call is shown as "wrong code" on the keypad.
 3. **Events only.** Nothing is answered automatically. Automations get the code and transaction and answer with
@@ -167,9 +174,37 @@ actions:
 This integration is for Zigbee2MQTT. ZHA already supports this keypad natively as an alarm control panel (set the
 code under the ZHA integration's alarm options), so no custom integration is needed there.
 
+## Using it with an alarm system
+
+The integration does not depend on any alarm system, and no alarm system needs to know about it. Use
+**Control an existing alarm panel** mode and point it at your alarm's `alarm_control_panel` entity. Leave the
+code list empty so your alarm checks the codes (and its own user names, guest codes and so on apply). Your alarm
+can also use the `frient_keypad_event` event and the `frient_keypad.set_panel_status` action, for example to beep
+the entry delay countdown or to log which keypad was used. To find every keypad, use the template
+`integration_entities('frient_keypad')`.
+
 ## Development
 
 ```bash
 pip install pytest-homeassistant-custom-component
 pytest
 ```
+
+Every push runs [hassfest](https://developers.home-assistant.io/docs/creating_integration_manifest/), the
+Marketplace (HACS) repository check and the tests (`.github/workflows/validate.yml`).
+
+### Releasing
+
+1. Update `version` in `custom_components/frient_keypad/manifest.json` and add a section to
+   [CHANGELOG.md](CHANGELOG.md).
+2. Publish a GitHub release whose tag is that version (`v1.2.3` or `1.2.3`).
+3. The release workflow checks the tag matches the manifest and attaches `frient_keypad.zip`. The Marketplace
+   offers the new version to everyone who installed it.
+
+## Licence and trademarks
+
+The code is released under the [MIT licence](LICENSE).
+
+This is an independent community project. It is not made, endorsed or supported by Frient or Develco.
+"Frient" and "Develco" are trademarks of their owners and are used here only to say which device this works with.
+The integration's icon is a generic keypad drawing, not a Frient logo.

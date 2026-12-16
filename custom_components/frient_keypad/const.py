@@ -1,4 +1,10 @@
-"""Constants for the Frient Intelligent Keypad integration."""
+"""Constants for the Frient Intelligent Keypad integration.
+
+Fixed names and values shared by the other files: option names, the three
+modes, default delays, event names, and the translation tables between
+Zigbee2MQTT's wording (arm_all_zones ...) and the plainer names used in
+events and triggers (arm_away ...).
+"""
 
 from __future__ import annotations
 
