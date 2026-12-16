@@ -1,4 +1,11 @@
-"""Built-in alarm panel driven by the keypad (panel mode)."""
+"""Built-in alarm panel driven by the keypad (panel mode).
+
+Only used in "Built-in alarm panel" mode. It is a small, complete alarm panel
+of its own: it checks the code typed on the keypad, runs the exit delay,
+entry delay and siren time, remembers its state over a restart, and keeps the
+keypad's lights in step. Your own automations decide what sets it off (call
+alarm_control_panel.alarm_trigger from a door sensor) and what sounds.
+"""
 
 from __future__ import annotations
 

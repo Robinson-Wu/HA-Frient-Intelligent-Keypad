@@ -1,4 +1,9 @@
-"""Device triggers for every keypad action."""
+"""Device triggers for every keypad action.
+
+Lets you pick "Keypad: disarm" (and so on) as a trigger in the automation
+editor, optionally only for a valid code or for one named user. Under the
+hood each device trigger is just an event trigger on frient_keypad_event.
+"""
 
 from __future__ import annotations
 

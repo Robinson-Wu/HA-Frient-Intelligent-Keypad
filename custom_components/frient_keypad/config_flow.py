@@ -1,4 +1,15 @@
-"""Config and options flow."""
+"""Config and options flow: the screens you see when adding a keypad.
+
+Adding a keypad (FrientKeypadConfigFlow):
+  1. user     - the Zigbee2MQTT base topic (normally "zigbee2mqtt").
+  2. device   - pick a keypad from Zigbee2MQTT's device list, or
+     manual   - type its Zigbee2MQTT friendly name if none was found.
+  3. mode     - built-in alarm panel, control an existing alarm panel, or
+                events only.
+  4. settings - the settings for that mode (codes, delays, target panel).
+
+"Configure" on an added keypad (FrientKeypadOptionsFlow) repeats steps 3-4.
+"""
 
 from __future__ import annotations
 
