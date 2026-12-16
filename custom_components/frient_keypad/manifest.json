@@ -1,6 +1,9 @@
 {
   "domain": "frient_keypad",
   "name": "Frient Intelligent Keypad",
+  "categories": [
+    "security_safety.alarm_systems"
+  ],
   "codeowners": [
     "@Robinson-Wu"
   ],
